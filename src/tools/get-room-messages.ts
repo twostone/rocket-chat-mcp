@@ -4,7 +4,7 @@ import type { RocketChatClient } from "../client/rocketchat.js";
 import { RocketChatMessageSchema } from "../types.js";
 
 // Declares exactly the fields each message exposes. Parsing through it strips
-// any extra fields Rocket.Chat attaches (md, urls, reactions, tcount, ...) so
+// any extra fields Rocket.Chat attaches (md, urls, tcount, ...) so
 // the tool output always matches its schema.
 const MessagesSchema = z.array(RocketChatMessageSchema);
 

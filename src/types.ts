@@ -12,6 +12,15 @@ export const RocketChatMessageSchema = z.object({
   }),
   tmid: z.string().optional(),
   _updatedAt: z.string().optional(),
+  reactions: z
+    .record(
+      z.string(),
+      z.object({
+        usernames: z.array(z.string()),
+        names: z.array(z.string()).optional(),
+      })
+    )
+    .optional(),
 });
 
 export type RocketChatMessage = z.infer<typeof RocketChatMessageSchema>;
