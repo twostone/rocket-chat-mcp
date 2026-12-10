@@ -158,7 +158,6 @@ describe("get-room-messages tool", () => {
           urls: [],
           tcount: 3,
           replies: 3,
-          reactions: { "+1": { usercount: 1, userIds: ["u2"] } },
         },
       ],
       success: true,
@@ -180,6 +179,39 @@ describe("get-room-messages tool", () => {
     const text = (result.content[0] as { type: string; text: string }).text;
     expect(text).not.toContain("tcount");
     expect(text).not.toContain('"md"');
+  });
+
+  it("preserves reactions on messages", async () => {
+    vi.mocked(client.getRoomInfo).mockResolvedValueOnce({
+      room: { _id: "chan1", name: "general", t: "c" },
+      success: true,
+    });
+    const mockMessages = [
+      {
+        _id: "msg1",
+        rid: "chan1",
+        msg: "Ship it!",
+        ts: "2026-01-01T00:00:00.000Z",
+        u: { _id: "u1", username: "user1" },
+        reactions: {
+          ":+1:": { usernames: ["user2", "user3"], names: ["User Two", "User Three"] },
+          ":rocket:": { usernames: ["user2"] },
+        },
+      },
+    ];
+    vi.mocked(client.getMessages).mockResolvedValueOnce({
+      messages: mockMessages,
+      success: true,
+    });
+
+    const result = await toolHandler({ roomName: "general" });
+
+    expect(result).toEqual({
+      content: [
+        { type: "text", text: JSON.stringify(mockMessages, null, 2) },
+      ],
+      structuredContent: mockMessages,
+    });
   });
 
   it("returns isError for unsupported room types (dm)", async () => {
