@@ -1,6 +1,6 @@
 {
   "name": "rocket-chat-mcp",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "MCP server exposing Rocket.Chat messaging capabilities as tools for LLM agents",
   "type": "module",
   "scripts": {

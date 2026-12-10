@@ -1,3 +1,15 @@
+# [0.6.0](https://github.com/twostone/rocket-chat-mcp/compare/v0.5.1...v0.6.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update dependencies ([#41](https://github.com/twostone/rocket-chat-mcp/issues/41)) ([0c449e1](https://github.com/twostone/rocket-chat-mcp/commit/0c449e134c83e2b54559e144b5ba8dd7ca0dbee2))
+
+
+### Features
+
+* **tools:** expose message reactions in message schema ([#45](https://github.com/twostone/rocket-chat-mcp/issues/45)) ([b627cdc](https://github.com/twostone/rocket-chat-mcp/commit/b627cdc9e46305e7839b23f1ace787b0fc9922e0))
+
 ## [0.5.1](https://github.com/twostone/rocket-chat-mcp/compare/v0.5.0...v0.5.1) (2026-10-15)
 
 
